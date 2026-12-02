@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>english · navthings</title>
+  <meta name="description" content="an interactive timeline of the history of english, from old english to today. made from my poster." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="navthings" />
+  <meta property="og:title" content="the history of english" />
+  <meta property="og:description" content="an interactive timeline of the history of english, from old english to today." />
+  <meta property="og:url" content="https://navthings.github.io/english/" />
+  <meta property="og:image" content="https://navthings.github.io/og.png?v=7" />
+  <link rel="canonical" href="https://navthings.github.io/english/" />
+  <meta name="theme-color" content="#fbfaf7" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fbfaf7;
+      --ink: #171615;
+      --ink-2: #5f5b55;
+      --ink-3: #a19c94;
+      --rule: #e7e3db;
+      --g: #bdf08f;
+      --y: #ffe86b;
+      --p: #ffadc6;
+      --o: #ffc480;
+      --b: #a9d4ff;
+      --spine: 60vh;
+      --ease: cubic-bezier(.22, .8, .24, 1);
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "Geist Mono", ui-monospace, monospace;
+      --black: "UnifrakturMaguntia", serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); }
+    body {
+      font: 300 16px/1.55 "Geist", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-x: none;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    ::selection { background: var(--y); }
+
+    .bar {
+      position: fixed; z-index: 5; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between;
+      padding: 22px 6vw;
+      font: 12px var(--mono); color: var(--ink-2);
+      pointer-events: none;
+    }
+    .bar a { pointer-events: auto; text-decoration: none; transition: color .2s; }
+    .bar a:hover { color: var(--ink); }
+
+    #tl { position: relative; }
+    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .track { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; }
+    svg.lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+    .lines .ink { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+    .lines .hl { fill: none; stroke-width: 13; mix-blend-mode: multiply; opacity: .9; }
+    .lines .arc { fill: none; stroke: var(--p); stroke-width: 7; stroke-linecap: round; mix-blend-mode: multiply; }
+    .lines text { font: 11px var(--mono); fill: var(--ink-2); letter-spacing: .02em; }
+
+    .intro { position: absolute; left: 6vw; top: 15vh; width: min(520px, 42vw); }
+    .kicker { font: 12px var(--mono); color: var(--ink-2); margin: 0 0 18px; }
+    h1 {
+      margin: 0; font: 400 clamp(92px, 11vw, 176px)/.86 var(--black);
+      color: transparent; -webkit-text-stroke: 1.6px var(--ink);
+      letter-spacing: -.01em;
+    }
+    .lede { font: 400 clamp(22px, 2vw, 27px)/1.25 var(--serif); color: var(--ink-2); margin: 22px 0 0; max-width: 26ch; }
+    .lede em { color: var(--ink); }
+    .hint { margin-top: 30px; font: 12px var(--mono); color: var(--ink-3); display: flex; align-items: center; gap: 10px; }
+    .hint i { width: 28px; height: 1px; background: currentColor; transform-origin: left; animation: hint 2.4s var(--ease) infinite; }
+    @keyframes hint { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); opacity: 0; } }
+
+    .stop {
+      position: absolute; top: 0; height: 100%; width: 290px; margin-left: -145px;
+      background: none; border: 0; padding: 0; cursor: pointer; text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .stop:focus { outline: none; }
+    .stop .dd {
+      position: absolute; left: 50%; width: 140px; height: 120px; margin-left: -70px;
+      top: calc(var(--spine) - 150px);
+      transition: transform .6s var(--ease);
+    }
+    .stop:hover .dd, .stop:focus-visible .dd { transform: translateY(-6px); }
+    .node {
+      position: absolute; left: 50%; top: var(--spine); width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+      border-radius: 50%; background: var(--paper); border: 1.6px solid var(--ink);
+      transform: scale(0); transition: transform .5s var(--ease) .1s, background .25s;
+    }
+    .stop.in .node { transform: scale(1); }
+    .stop:hover .node, .stop:focus-visible .node { background: var(--ink); }
+    .meta {
+      position: absolute; left: 0; right: 0; top: calc(var(--spine) + 30px);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity .8s var(--ease) .25s, transform .8s var(--ease) .25s;
+    }
+    .stop.in .meta { opacity: 1; transform: none; }
+    .date { font: 12px var(--mono); color: var(--ink-2); }
+    .title { display: block; font: 400 29px/1.05 var(--serif); margin: 8px 0 10px; }
+    .short { display: block; font-size: 14px; color: var(--ink-2); max-width: 240px; margin: 0 auto; }
+    .more {
+      display: inline-block; margin-top: 14px; font: 11px var(--mono); color: var(--ink-3);
+      background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat;
+      transition: color .25s, background-size .45s var(--ease);
+    }
+    .stop:hover .more, .stop:focus-visible .more { color: var(--ink); background-size: 100% 1px; }
+
+    .dd svg { width: 100%; height: 100%; overflow: visible; }
+    .dd .s { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02; transition: stroke-dashoffset 1.3s var(--ease); }
+    .dd .f { stroke: none; mix-blend-mode: multiply; opacity: 0; transition: opacity .8s var(--ease) .7s; }
+    .dd .k { fill: var(--ink); stroke: none; opacity: 0; transition: opacity .5s var(--ease) .8s; }
+    .dd .t { font: 9px var(--mono); fill: var(--ink-2); stroke: none; opacity: 0; transition: opacity .6s var(--ease) .9s; }
+    .in .dd .s, .dd.in .s { stroke-dashoffset: 0; }
+    .in .dd .f, .dd.in .f, .in .dd .k, .dd.in .k, .in .dd .t, .dd.in .t { opacity: 1; }
+
+    .outro { position: absolute; width: 380px; top: calc(var(--spine) - 66px); }
+    .outro p { margin: 0; }
+    .outro .big { font: italic 400 40px/1.05 var(--serif); }
+    .outro .small { margin-top: 16px; font: 12px var(--mono); color: var(--ink-2); }
+    .outro a { text-decoration: none; background: linear-gradient(var(--ink-3), var(--ink-3)) 0 100% / 100% 1px no-repeat; }
+    .outro a:hover { background-image: linear-gradient(var(--ink), var(--ink)); }
+
+    .now {
+      position: absolute; left: 6vw; bottom: 5.5vh; display: flex; align-items: baseline; gap: 14px;
+      pointer-events: none;
+    }
+    .now .yr { font: 400 46px/1 var(--serif); min-width: 4ch; transition: opacity .35s, transform .45s var(--ease); }
+    .now .era { font: 12px var(--mono); color: var(--ink-2); display: flex; align-items: center; gap: 8px; transition: opacity .35s; }
+    .now .era i { width: 18px; height: 8px; background: var(--g); mix-blend-mode: multiply; transition: background .5s; }
+    .now.swap .yr { opacity: 0; transform: translateY(6px); }
+    .now.swap .era span { opacity: 0; }
+    .tip { position: absolute; right: 6vw; bottom: 5.5vh; font: 12px var(--mono); color: var(--ink-3); transition: opacity .6s; }
+    .tip.gone { opacity: 0; }
+
+    dialog {
+      position: fixed; inset: 0 0 0 auto; margin: 0; width: min(560px, 100vw); max-width: none;
+      height: 100%; max-height: none; padding: 0; border: 0; border-left: 1px solid var(--rule);
+      background: var(--paper); color: var(--ink);
+      transform: translateX(100%); transition: transform .6s var(--ease);
+      overflow: hidden;
+    }
+    dialog.show { transform: none; }
+    dialog:focus, .sheet-scroll:focus { outline: none; }
+    dialog::backdrop { background: rgba(23, 22, 21, 0); transition: background .6s var(--ease); }
+    dialog.show::backdrop { background: rgba(23, 22, 21, .16); }
+    .sheet { height: 100%; display: flex; flex-direction: column; }
+    .sheet-scroll { flex: 1; overflow-y: auto; padding: 64px 48px 40px; }
+    .sheet .dd { width: 170px; height: 146px; margin-bottom: 26px; }
+    .sheet .kick { font: 12px var(--mono); color: var(--ink-2); display: flex; gap: 10px; align-items: center; }
+    .sheet .kick i { width: 18px; height: 8px; mix-blend-mode: multiply; }
+    .sheet h2 { font: 400 46px/1 var(--serif); margin: 12px 0 26px; letter-spacing: -.005em; }
+    .sheet p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; }
+    .sheet h3 { font: 12px var(--mono); color: var(--ink-2); font-weight: 400; margin: 34px 0 14px; }
+    .words { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .words li { font: 400 24px/1.2 var(--serif); }
+    .words mark { color: inherit; background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); }
+    .pairs { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+    .pairs div { padding: 11px 0; border-bottom: 1px solid var(--rule); font: 400 22px/1.2 var(--serif); }
+    .pairs .ph { font: 11px var(--mono); color: var(--ink-3); padding: 10px 0; }
+    .sample { margin: 6px 0 0; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .sample .bl { font: 32px/1.2 var(--black); }
+    .sample .tr { margin-top: 10px; font: italic 400 19px var(--serif); color: var(--ink-2); }
+    .fact { font: italic 400 21px/1.35 var(--serif); color: var(--ink-2); margin-top: 30px; }
+    .sheet-nav { display: flex; justify-content: space-between; padding: 18px 48px 22px; border-top: 1px solid var(--rule); background: var(--paper); }
+    .sheet-nav button { background: none; border: 0; padding: 4px 0; cursor: pointer; font: 12px var(--mono); color: var(--ink-2); transition: color .2s; }
+    .sheet-nav button:hover { color: var(--ink); }
+    .sheet-nav button:disabled { opacity: .3; cursor: default; }
+    .sheet-scroll > * { animation: rise .7s var(--ease) both; }
+    .sheet-scroll > :nth-child(2) { animation-delay: .05s; }
+    .sheet-scroll > :nth-child(3) { animation-delay: .1s; }
+    .sheet-scroll > :nth-child(n+4) { animation-delay: .15s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+    .map { margin-top: 4px; }
+    .map svg { width: 100%; height: auto; display: block; }
+    .map .land { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
+    .map .reg { mix-blend-mode: multiply; transition: opacity .35s; }
+    .map .mig { fill: none; stroke-width: 1.6; stroke-dasharray: 4 5; stroke-linecap: round; transition: opacity .35s; }
+    .map text { font: 10px var(--mono); fill: var(--ink-2); }
+    .map .sea { font: italic 15px var(--serif); fill: var(--ink-3); }
+    .map[data-on] .reg, .map[data-on] .mig { opacity: .15; }
+    .map[data-on="jutes"] .jutes, .map[data-on="angles"] .angles, .map[data-on="saxons"] .saxons, .map[data-on="frisians"] .frisians { opacity: 1; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; }
+    .legend button { background: none; border: 0; padding: 2px 0; cursor: pointer; font: 12px var(--mono); color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+    .legend button i { width: 14px; height: 8px; mix-blend-mode: multiply; }
+    .legend button:hover { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      #tl { height: auto !important; }
+      .stage { position: static; height: auto; overflow: visible; }
+      .track { position: static; transform: none !important; width: auto !important; padding: 0 24px 60px; }
+      svg.lines, .now, .tip { display: none; }
+      .bar { padding: 18px 24px; background: linear-gradient(var(--paper) 60%, transparent); }
+      .intro { position: static; width: auto; padding: 18vh 0 48px; }
+      .stops { border-left: 1.6px solid var(--ink); margin-left: 8px; }
+      .stop {
+        position: relative; left: auto !important; width: auto; height: auto; margin: 0;
+        display: block; text-align: left; padding: 22px 0 26px 92px;
+      }
+      .stop .dd { left: 22px; top: 22px; width: 58px; height: 52px; margin: 0; }
+      .node { top: 34px; left: 0; }
+      .meta { position: static; }
+      .title { font-size: 26px; margin: 4px 0 6px; }
+      .short { margin: 0; }
+      .outro { position: static; width: auto; padding: 40px 0 0; }
+      .sheet-scroll { padding: 56px 24px 32px; }
+      .sheet-nav { padding: 16px 24px 20px; }
+      .sheet h2 { font-size: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01s !important; animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar"><a href="../">navthings</a><span>the history of english</span></nav>
+
+  <section id="tl">
+    <div class="stage">
+      <div class="track" id="track">
+        <svg class="lines" id="lines"></svg>
+        <div class="intro">
+          <p class="kicker">a timeline, from my poster</p>
+          <h1>English</h1>
+          <p class="lede">how a handful of germanic dialects turned into <em>the english we speak today.</em></p>
+          <p class="hint"><i></i>scroll</p>
+        </div>
+        <div class="stops" id="stops"></div>
+        <div class="outro" id="outro">
+          <p class="big">and it's still changing.</p>
+          <p class="small">digitized from my english poster by <a href="../">nav</a></p>
+        </div>
+      </div>
+      <div class="now" id="now" aria-hidden="true">
+        <span class="yr" id="yr"></span>
+        <span class="era"><i id="eraDot"></i><span id="eraName"></span></span>
+      </div>
+      <p class="tip" id="tip">click a stop to open it</p>
+    </div>
+  </section>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-scroll" id="sheetBody"></div>
+      <div class="sheet-nav">
+        <button id="prev">earlier</button>
+        <button id="close">close</button>
+        <button id="next">later</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const ERAS = {
+      old: { name: "old english", c: "var(--g)" },
+      mid: { name: "middle english", c: "var(--o)" },
+      early: { name: "early modern english", c: "var(--y)" },
+      modern: { name: "modern english", c: "var(--b)" },
+    };
+
+    const STOPS = [
+      {
+        date: "c. 450", era: "old", hl: "var(--g)", d: "burst",
+        title: "the birth of old english",
+        short: "germanic tribes cross the north sea and settle in britain.",
+        body: [
+          "after the romans left britain around 410, tribes from what's now denmark, northern germany and the netherlands sailed over and settled: the angles, the saxons and the jutes, plus some frisians.",
+          "they spoke close cousins of the same germanic language, and that mix became old english. so english is germanic at its core. the latin and french came later.",
+          "even the name comes from them. england was englaland, the land of the angles.",
+        ],
+        map: true,
+        sample: ["fæder ure þu þe eart on heofonum", "our father, who art in heaven"],
+        words: ["house", "water", "mother", "bread", "eat", "drink"],
+      },
+      {
+        date: "793", era: "old", hl: "var(--b)", d: "helmet",
+        title: "the vikings arrive",
+        short: "scandinavian raiders settle and mix old norse into english.",
+        body: [
+          "in 793 vikings raided the monastery at lindisfarne. raiding turned into settling, and by the late 800s a big chunk of northern and eastern england, the danelaw, was under norse rule.",
+          "old norse and old english were close enough that people could roughly understand each other, so the two blended. english lost a lot of its fiddly word endings around this time, and the mixing probably helped.",
+          "norse even gave english the words they, them and their. languages almost never borrow pronouns.",
+        ],
+        words: ["sky", "egg", "knife", "window", "husband", "law", "they"],
+        fact: "window comes from the norse vindauga, literally a wind eye.",
+      },
+      {
+        date: "1066", era: "mid", hl: "var(--y)", d: "crown",
+        title: "william of normandy conquers england",
+        short: "french becomes the language of power, law and government.",
+        body: [
+          "william of normandy won the battle of hastings in 1066 and took the throne. the new rulers spoke norman french, and for about 300 years french ran the court, the government and the law.",
+          "ordinary people kept speaking english, so the language grew two layers. the farmers raising the animals used english words. the nobles eating them used french ones.",
+          "around 10,000 french words came into english in this period.",
+        ],
+        pairs: [["in the field", "on the table"], ["cow", "beef"], ["pig", "pork"], ["sheep", "mutton"], ["deer", "venison"]],
+        words: ["court", "judge", "jury", "government", "parliament", "royal"],
+      },
+      {
+        date: "middle ages", era: "mid", hl: "var(--b)", d: "cap",
+        title: "latin, the language of learning",
+        short: "the church and scholars write in latin, lifting english up a level.",
+        body: [
+          "latin arrived with the church in 597, and through the middle ages it was the language of priests, universities and anything written down seriously.",
+          "english kept borrowing latin for big ideas in religion, science and law. that's why so many formal english words are latin while the everyday ones are germanic.",
+          "count latin and french together and they make up roughly 60% of english words.",
+        ],
+        pairs: [["everyday (germanic)", "formal (latin)"], ["ask", "interrogate"], ["help", "assist"], ["end", "conclude"]],
+        words: ["school", "history", "library", "legal", "index"],
+      },
+      {
+        date: "1348–50", era: "mid", hl: "var(--p)", d: "skull",
+        title: "the black death",
+        short: "the plague kills millions and english climbs the social ladder.",
+        body: [
+          "the black death killed somewhere between a third and half of the people in england.",
+          "with so many gone, the english-speaking workers who survived were suddenly worth a lot more and could demand better pay. their language rose with them.",
+          "the clergy, who did most of the writing in latin and french, were hit hard too, which opened more space for english.",
+        ],
+        words: ["plague", "pestilence", "labour", "wages"],
+      },
+      {
+        date: "1362", era: "mid", hl: "var(--o)", d: "book",
+        title: "the statute of pleading",
+        short: "court cases have to be argued in english, not french.",
+        body: [
+          "in 1362 parliament passed the statute of pleading, which said cases had to be argued in english because most people couldn't follow french.",
+          "the same year, parliament was opened in english for the first time.",
+          "it wasn't a clean switch. written records stayed in latin, and lawyers kept a strange law french going for centuries. but english was officially back in the room.",
+        ],
+        words: ["plead", "attorney", "verdict", "plaintiff"],
+      },
+      {
+        date: "1476", era: "mid", hl: "var(--y)", d: "press",
+        title: "caxton's printing press",
+        short: "printed books spread written english and pin down its spelling.",
+        body: [
+          "william caxton set up the first printing press in england, at westminster, in 1476. one of the first big books he printed was chaucer's canterbury tales.",
+          "printing put the same text, spelled the same way, into lots of hands. london english became the standard and spelling started to settle.",
+          "the catch is that spelling froze while pronunciation kept moving. that's why we still write the k in knight.",
+        ],
+        words: ["knight", "through", "would", "island"],
+      },
+      {
+        date: "1400–1700", era: "early", hl: "var(--p)", d: "waves",
+        title: "the great vowel shift",
+        short: "the long vowels slowly slide into new sounds.",
+        body: [
+          "over about 300 years the long vowels of english moved, one pushing the next. nobody is completely sure why.",
+          "spelling was already mostly fixed, so the letters stayed put while the sounds moved. it's the main reason english spelling and english sounds don't line up.",
+        ],
+        pairs: [["word", "used to sound like"], ["time", "teem"], ["house", "hoose"], ["name", "nahm"], ["moon", "mone"]],
+      },
+      {
+        date: "1500–1650", era: "early", hl: "var(--o)", d: "torch",
+        title: "the renaissance",
+        short: "scholars fill english with greek and latin words.",
+        body: [
+          "the renaissance brought a huge revival of ancient greek and latin writing. scholars needed words for new ideas in science, medicine and philosophy, so they took them straight from greek and latin.",
+          "thousands came in. critics mocked them as inkhorn terms, show-off words written with too much ink. plenty stuck anyway.",
+          "shakespeare was writing in this period too, and he's the first recorded user of words like lonely and eyeball.",
+        ],
+        words: ["atmosphere", "skeleton", "democracy", "thermometer", "encyclopedia", "lonely"],
+      },
+      {
+        date: "today", era: "modern", hl: "var(--b)", d: "computer",
+        title: "english today",
+        short: "spoken by about 1.5 billion people, and still changing.",
+        body: [
+          "english went global with the british empire, again with america, and again with the internet.",
+          "around 1.5 billion people speak it, and most of them learned it as a second language.",
+          "it's still borrowing and inventing. new words show up every year and old ones pick up new jobs.",
+        ],
+        words: ["selfie", "emoji", "podcast", "unfriend", "lol"],
+      },
+    ];
+
+    // doodles, redrawn from the poster
+    const DOODLES = {
+      burst() {
+        const cols = ["var(--g)", "var(--y)", "var(--p)", "var(--o)", "var(--b)"];
+        let r = "";
+        const n = 22;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + (i % 2) * 0.06;
+          const len = [44, 30, 52, 36, 26, 48][i % 6];
+          const x1 = 70 + Math.cos(a) * 12, y1 = 60 + Math.sin(a) * 12;
+          const x2 = 70 + Math.cos(a) * len, y2 = 60 + Math.sin(a) * len;
+          const col = i % 4 === 1 ? ` style="stroke:${cols[i % 5]};stroke-width:3"` : "";
+          r += `<line class="s" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"${col}/>`;
+        }
+        let star = "";
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? 4 : 10;
+          star += `${i ? "L" : "M"}${(70 + Math.cos(a) * rr).toFixed(1)} ${(60 + Math.sin(a) * rr).toFixed(1)}`;
+        }
+        return r + `<path class="k" d="${star}Z"/>`;
+      },
+      helmet: () => `
+        <path class="f" style="fill:var(--y)" d="M34 62 Q16 56 18 30 Q26 46 40 52Z M106 62 Q124 56 122 30 Q114 46 100 52Z"/>
+        <path class="f" style="fill:var(--b)" d="M38 82 Q38 44 70 42 Q102 44 102 82Z"/>
+        <path class="s" d="M38 82 Q38 44 70 42 Q102 44 102 82"/>
+        <path class="s" d="M34 62 Q16 56 18 30 Q26 46 40 52"/>
+        <path class="s" d="M106 62 Q124 56 122 30 Q114 46 100 52"/>
+        <path class="s" d="M32 82 H108"/><path class="s" d="M70 44 V82"/><path class="s" d="M70 82 V100"/>
+        <circle class="k" cx="52" cy="66" r="2.2"/><circle class="k" cx="88" cy="66" r="2.2"/>`,
+      crown: () => `
+        <path class="f" style="fill:var(--y)" d="M22 86 L16 42 L36 62 L54 32 L72 62 L92 42 L86 86Z"/>
+        <path class="s" d="M22 86 L16 42 L36 62 L54 32 L72 62 L92 42 L86 86Z"/>
+        <path class="s" d="M22 86 H86 V98 H22Z"/>
+        <circle class="k" cx="16" cy="40" r="3"/><circle class="k" cx="54" cy="30" r="3"/><circle class="k" cx="92" cy="40" r="3"/>
+        <path class="f" style="fill:var(--o)" d="M98 98 C90 66 140 52 138 92 C126 80 110 82 98 98Z"/>
+        <path class="s" d="M98 98 C90 66 140 52 138 92 C126 80 110 82 98 98Z"/>
+        <path class="s" d="M110 74 Q116 82 112 88"/><path class="s" d="M122 68 Q126 78 122 84"/>`,
+      cap: () => `
+        <path class="f" style="fill:var(--b)" d="M14 52 L70 30 L126 52 L70 74Z"/>
+        <path class="s" d="M14 52 L70 30 L126 52 L70 74Z"/>
+        <path class="s" d="M38 62 V86 Q70 100 102 86 V62"/>
+        <path class="s" d="M126 52 V80"/><path class="s" d="M121 80 H131 L129 92 H123Z"/>`,
+      skull: () => `
+        <path class="s" d="M28 90 L112 112"/><path class="s" d="M112 90 L28 112"/>
+        <circle class="k" cx="24" cy="87" r="3.6"/><circle class="k" cx="25" cy="95" r="3.6"/>
+        <circle class="k" cx="116" cy="87" r="3.6"/><circle class="k" cx="115" cy="95" r="3.6"/>
+        <circle class="k" cx="24" cy="115" r="3.6"/><circle class="k" cx="116" cy="115" r="3.6"/>
+        <path class="f" style="fill:#fff;mix-blend-mode:normal" d="M46 58 Q44 22 70 22 Q96 22 94 58 Q94 66 86 68 V80 H54 V68 Q46 66 46 58Z"/>
+        <path class="s" d="M46 58 Q44 22 70 22 Q96 22 94 58 Q94 66 86 68 V80 H54 V68 Q46 66 46 58Z"/>
+        <circle class="k" cx="59" cy="50" r="7"/><circle class="k" cx="81" cy="50" r="7"/>
+        <path class="k" d="M70 58 L66 66 H74Z"/>
+        <path class="s" d="M62 72 V80 M70 72 V80 M78 72 V80"/>`,
+      book: () => `
+        <path class="f" style="fill:var(--o)" d="M70 34 Q48 24 14 30 V94 Q48 88 70 98 Q92 88 126 94 V30 Q92 24 70 34Z"/>
+        <path class="f" style="fill:#fff;mix-blend-mode:normal" d="M70 38 Q48 30 20 35 V88 Q48 83 70 92 Q92 83 120 88 V35 Q92 30 70 38Z"/>
+        <path class="s" d="M70 34 Q48 24 14 30 V94 Q48 88 70 98 Q92 88 126 94 V30 Q92 24 70 34Z"/>
+        <path class="s" d="M70 34 V98"/>
+        <text class="t" x="27" y="56">french</text><path class="s" d="M25 53 H59"/>
+        <text class="t" x="80" y="56">english</text>
+        <path class="s" style="stroke-width:1.2;stroke:var(--ink-3)" d="M28 68 H60 M28 76 H56 M80 68 H112 M80 76 H108"/>`,
+      press: () => `
+        <path class="f" style="fill:var(--y)" d="M50 70 H90 V78 H50Z"/>
+        <path class="s" d="M34 108 V34 H106 V108"/>
+        <path class="s" d="M70 14 V52"/><path class="s" d="M46 18 H94"/>
+        <circle class="k" cx="46" cy="18" r="3"/><circle class="k" cx="94" cy="18" r="3"/>
+        <path class="s" d="M50 52 H90 V60 H50Z"/>
+        <path class="s" d="M20 80 H120 V90 H20Z"/>
+        <path class="s" d="M50 70 H90 V80"/>
+        <path class="s" d="M28 108 H40 M100 108 H112"/>`,
+      waves: () => `
+        <path class="f" style="fill:var(--p)" d="M10 86 H130 V96 H10Z"/>
+        <path class="s" d="M12 90 C12 40 26 40 26 80 C26 104 40 104 40 64 C40 20 54 20 54 70 C54 100 68 100 68 52 C68 14 82 14 82 64 C82 96 96 96 96 58 C96 30 110 30 110 72 C110 92 124 92 128 74"/>
+        <text class="t" x="16" y="114">ā</text><text class="t" x="46" y="114">ē</text><text class="t" x="74" y="114">ī</text><text class="t" x="102" y="114">ō</text>`,
+      torch: () => `
+        <path class="f" style="fill:var(--o)" d="M70 52 C50 40 58 22 66 8 C70 22 88 28 76 50Z"/>
+        <path class="s" d="M70 52 C50 40 58 22 66 8 C70 22 88 28 76 50"/>
+        <path class="s" d="M68 46 C62 38 66 30 70 24 C72 32 78 38 72 46"/>
+        <path class="s" d="M50 56 H90 L84 66 H56Z"/>
+        <path class="s" d="M60 66 L64 112 H76 L80 66"/>
+        <path class="s" d="M62 82 H78"/>`,
+      computer: () => `
+        <path class="f" style="fill:var(--b)" d="M30 30 H110 V74 H30Z"/>
+        <path class="s" d="M24 24 H116 V80 H24Z"/>
+        <path class="s" d="M30 30 H110 V74 H30Z"/>
+        <path class="s" d="M62 80 V94 M78 80 V94 M52 94 H88"/>
+        <path class="s" d="M26 102 H114 L120 114 H20Z"/>
+        <text class="t" style="font-size:12px;fill:var(--ink)" x="58" y="57">lol</text>`,
+    };
+
+    const doodle = (name) => `<svg viewBox="0 0 140 120">${DOODLES[name]()}</svg>`;
+    const prepDoodle = (el) => el.querySelectorAll(".s").forEach((p) => p.setAttribute("pathLength", "1"));
+
+    const MAP = `
+      <div class="map" id="map">
+        <svg viewBox="0 0 420 290">
+          <path class="land" d="M110 10 L122 20 L118 40 L130 55 L115 62 L128 72 L122 90 L132 100 L140 125 L148 150 L160 168 L156 180 L176 190 L178 205 L166 213 L180 222 L170 232 L140 236 L110 238 L90 244 L70 252 L64 246 L86 232 L100 222 L76 214 L72 204 L86 196 L80 182 L98 172 L100 150 L92 140 L96 128 L82 126 L76 116 L88 104 L80 90 L70 78 L84 70 L74 54 L86 40 L84 26 L98 14Z"/>
+          <path class="land" d="M232 290 L232 252 L240 236 L252 222 L270 214 L296 212 L310 206 L312 190 L304 176 L300 150 L296 120 L300 96 L318 70 L326 78 L322 100 L330 120 L328 140 L336 160 L332 176 L348 184 L370 180 L400 186 L420 182"/>
+          <ellipse class="reg jutes" style="fill:var(--p)" cx="313" cy="112" rx="11" ry="26"/>
+          <ellipse class="reg angles" style="fill:var(--g)" cx="324" cy="176" rx="12" ry="10"/>
+          <ellipse class="reg saxons" style="fill:var(--b)" cx="350" cy="222" rx="34" ry="22"/>
+          <ellipse class="reg frisians" style="fill:var(--y)" cx="270" cy="228" rx="22" ry="9"/>
+          <path class="mig jutes" style="stroke:#e2588a" d="M306 112 Q238 140 176 216"/>
+          <path class="mig angles" style="stroke:#5fae32" d="M316 174 Q250 160 180 194"/>
+          <path class="mig saxons" style="stroke:#3f8fe0" d="M332 232 Q240 284 124 240"/>
+          <path class="mig frisians" style="stroke:#d9b300" d="M256 226 Q216 210 182 210"/>
+          <text x="330" y="104">jutes</text>
+          <text x="342" y="164">angles</text>
+          <text x="366" y="256">saxons</text>
+          <text x="244" y="250">frisians</text>
+          <text class="sea" x="196" y="110">north sea</text>
+          <text x="20" y="160">britain</text>
+          <text x="340" y="284" style="fill:var(--ink-3)">not to scale</text>
+        </svg>
+        <div class="legend">
+          <button data-t="angles"><i style="background:var(--g)"></i>angles</button>
+          <button data-t="saxons"><i style="background:var(--b)"></i>saxons</button>
+          <button data-t="jutes"><i style="background:var(--p)"></i>jutes</button>
+          <button data-t="frisians"><i style="background:var(--y)"></i>frisians</button>
+        </div>
+      </div>`;
+
+    const $ = (id) => document.getElementById(id);
+    const track = $("track"), lines = $("lines"), stopsEl = $("stops"), tl = $("tl");
+    const mq = matchMedia("(max-width: 760px)");
+
+    stopsEl.innerHTML = STOPS.map((s, i) => `
+      <button class="stop" data-i="${i}" aria-label="${s.date}: ${s.title}">
+        <div class="dd">${doodle(s.d)}</div>
+        <span class="node"></span>
+        <span class="meta">
+          <span class="date">${s.date}</span>
+          <span class="title">${s.title}</span>
+          <span class="short">${s.short}</span>
+          <span class="more">read more</span>
+        </span>
+      </button>`).join("");
+    prepDoodle(stopsEl);
+    const stopEls = [...stopsEl.children];
+
+    let W = 0, vw = 0, vh = 0, xs = [], spineY = 0, scrollMax = 0;
+    let cur = 0, target = 0, reveal = 0, raf = 0, horizontal = !mq.matches;
+    const boot = performance.now();
+
+    function wobble(x0, x1, y, amp, seed) {
+      let d = `M${x0} ${y}`;
+      for (let x = x0 + 80, k = seed; x < x1; x += 80, k++) {
+        d += ` L${x} ${(y + Math.sin(k * 1.7) * amp).toFixed(1)}`;
+      }
+      return d + ` L${x1} ${y}`;
+    }
+
+    function layout() {
+      horizontal = !mq.matches;
+      if (!horizontal) {
+        tl.style.height = "";
+        stopEls.forEach((el) => { el.style.left = ""; el.classList.add("in"); });
+        return;
+      }
+      vw = innerWidth; vh = innerHeight;
+      spineY = Math.round(vh * 0.6);
+      track.style.setProperty("--spine", spineY + "px");
+      const introR = vw * 0.06 + Math.min(520, vw * 0.42);
+      const gap = Math.max(380, Math.min(480, vw * 0.3));
+      const x0 = introR + 300;
+      xs = STOPS.map((_, i) => x0 + i * gap);
+      const last = xs[xs.length - 1];
+      const outroX = last + gap * 0.62;
+      W = outroX + 420 + vw * 0.1;
+      track.style.width = W + "px";
+      $("outro").style.left = outroX + "px";
+      stopEls.forEach((el, i) => (el.style.left = xs[i] + "px"));
+      scrollMax = W - vw;
+      tl.style.height = scrollMax + vh + "px";
+
+      const mid = (a, b) => (xs[a] + xs[b]) / 2;
+      const bands = [
+        [xs[0] - 40, mid(1, 2), "var(--g)", ""],
+        [mid(1, 2), mid(6, 7), "var(--o)", "22 12"],
+        [mid(6, 7), mid(8, 9), "var(--y)", ""],
+        [mid(8, 9), last + gap * 0.4, "var(--b)", ""],
+      ];
+      const tribeX = xs[0] - 270;
+      const tribes = [["angles", -96, "var(--g)"], ["saxons", 0, "var(--p)"], ["jutes", 96, "var(--y)"]];
+      const a = xs[3], b = xs[8], y0 = spineY - 168, peak = Math.max(72, spineY - 330);
+      const arcTop = y0 + 0.75 * (peak - y0);
+
+      lines.setAttribute("width", W);
+      lines.setAttribute("height", vh);
+      lines.innerHTML = `
+        <defs>
+          <linearGradient id="fadeG" gradientUnits="userSpaceOnUse" x1="-200" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <mask id="wipe" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${vh}"><rect width="${W}" height="${vh}" fill="url(#fadeG)"/></mask>
+        </defs>
+        <g mask="url(#wipe)">
+          ${bands.map(([p, q, c, dash]) => `<path class="hl" d="M${p} ${spineY + 1} L${q} ${spineY + 1}" style="stroke:${c}${dash ? `;stroke-dasharray:${dash}` : ""}"/>`).join("")}
+          ${tribes.map(([n, dy, c]) => `
+            <path class="hl" style="stroke:${c};stroke-width:6;stroke-linecap:round" d="M${tribeX} ${spineY + dy} C${tribeX + 150} ${spineY + dy}, ${xs[0] - 110} ${spineY}, ${xs[0] - 14} ${spineY}"/>
+            <text x="${tribeX - 8}" y="${spineY + dy + 4}" text-anchor="end">${n}</text>`).join("")}
+          <path class="ink" d="${wobble(xs[0] - 14, last + gap * 0.4, spineY, 0.9, 3)}"/>
+          <circle cx="${last + gap * 0.4 + 6}" cy="${spineY}" r="3.5" fill="var(--ink)"/>
+          <path class="arc" d="M${a} ${y0} C${a + 140} ${peak}, ${b - 140} ${peak}, ${b} ${y0}"/>
+          <text x="${(a + b) / 2}" y="${arcTop - 16}" text-anchor="middle">latin &amp; greek words keep pouring in</text>
+        </g>`;
+      onScroll();
+      cur = target;
+      frame();
+    }
+
+    function onScroll() {
+      if (!horizontal) return;
+      const top = tl.offsetTop;
+      const p = Math.min(1, Math.max(0, (scrollY - top) / Math.max(1, scrollMax)));
+      target = p * scrollMax;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+
+    let lastIdx = -1;
+    function frame() {
+      raf = 0;
+      if (!horizontal) return;
+      cur += (target - cur) * 0.12;
+      if (Math.abs(target - cur) < 0.3) cur = target;
+      track.style.transform = `translate3d(${-cur.toFixed(2)}px,0,0)`;
+
+      const t = Math.min(1, (performance.now() - boot) / 1600);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const edge = (cur + vw * 0.8) * ease;
+      reveal = Math.max(reveal, edge);
+      const g = document.getElementById("fadeG");
+      if (g) { g.setAttribute("x1", reveal - 220); g.setAttribute("x2", reveal); }
+      stopEls.forEach((el, i) => { if (xs[i] < reveal - 30) el.classList.add("in"); });
+
+      let idx = 0;
+      xs.forEach((x, i) => { if (x <= cur + vw * 0.6) idx = i; });
+      if (cur > scrollMax - 4) idx = xs.length - 1;
+      if (idx !== lastIdx) setNow(idx);
+      if (cur !== target || t < 1) raf = requestAnimationFrame(frame);
+    }
+
+    const now = $("now");
+    let swapT;
+    function setNow(i) {
+      const first = lastIdx === -1;
+      lastIdx = i;
+      const s = STOPS[i], e = ERAS[s.era];
+      const apply = () => {
+        $("yr").textContent = s.date;
+        $("eraName").textContent = e.name;
+        $("eraDot").style.background = e.c;
+        now.classList.remove("swap");
+      };
+      if (first) return apply();
+      now.classList.add("swap");
+      clearTimeout(swapT);
+      swapT = setTimeout(apply, 220);
+    }
+
+    function goTo(i) {
+      if (!horizontal) { stopEls[i].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const x = Math.min(scrollMax, Math.max(0, xs[i] - vw * 0.5));
+      scrollTo({ top: tl.offsetTop + x, behavior: "smooth" });
+    }
+
+    // sheet
+    const sheet = $("sheet"), body = $("sheetBody");
+    let open = -1;
+    function fill(i) {
+      const s = STOPS[i], e = ERAS[s.era];
+      const words = s.words ? `<h3>words from this time</h3><ul class="words" style="--hl:${s.hl}">${s.words.map((w) => `<li><mark>${w}</mark></li>`).join("")}</ul>` : "";
+      const pairs = s.pairs ? `<h3>${i === 7 ? "before and after" : "two layers"}</h3><div class="pairs">${s.pairs.map(([x, y], k) => k ? `<div>${x}</div><div>${y}</div>` : `<div class="ph">${x}</div><div class="ph">${y}</div>`).join("")}</div>` : "";
+      const sample = s.sample ? `<h3>what it looked like</h3><div class="sample"><div class="bl">${s.sample[0]}</div><div class="tr">${s.sample[1]}</div></div>` : "";
+      body.innerHTML = `
+        <div class="dd">${doodle(s.d)}</div>
+        <p class="kick"><i style="background:${e.c}"></i>${s.date} · ${e.name}</p>
+        <h2 id="sheetTitle">${s.title}</h2>
+        <div>${s.body.map((p) => `<p>${p}</p>`).join("")}</div>
+        ${s.map ? `<h3>where they came from</h3>${MAP}` : ""}
+        ${sample}${pairs}${words}
+        ${s.fact ? `<p class="fact">${s.fact}</p>` : ""}`;
+      body.scrollTop = 0;
+      const dd = body.querySelector(".dd");
+      prepDoodle(dd);
+      requestAnimationFrame(() => requestAnimationFrame(() => dd.classList.add("in")));
+      $("prev").disabled = i === 0;
+      $("next").disabled = i === STOPS.length - 1;
+      const map = $("map");
+      if (map) {
+        map.querySelectorAll("[data-t]").forEach((btn) => {
+          const on = () => (map.dataset.on = btn.dataset.t);
+          const off = () => delete map.dataset.on;
+          btn.addEventListener("mouseenter", on);
+          btn.addEventListener("focus", on);
+          btn.addEventListener("mouseleave", off);
+          btn.addEventListener("blur", off);
+        });
+      }
+    }
+    function openSheet(i) {
+      open = i;
+      fill(i);
+      $("tip").classList.add("gone");
+      if (!sheet.open) {
+        sheet.showModal();
+        requestAnimationFrame(() => sheet.classList.add("show"));
+      }
+    }
+    function closeSheet() {
+      if (!sheet.open) return;
+      sheet.classList.remove("show");
+      const i = open;
+      setTimeout(() => { sheet.close(); stopEls[i]?.focus({ preventScroll: true }); }, 420);
+      goTo(i);
+    }
+
+    stopEls.forEach((el, i) => el.addEventListener("click", () => openSheet(i)));
+    $("close").onclick = closeSheet;
+    $("prev").onclick = () => open > 0 && openSheet(open - 1);
+    $("next").onclick = () => open < STOPS.length - 1 && openSheet(open + 1);
+    sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(); });
+    sheet.addEventListener("click", (e) => {
+      if (e.target !== sheet) return;
+      const r = sheet.getBoundingClientRect();
+      if (e.clientX < r.left) closeSheet();
+    });
+
+    addEventListener("keydown", (e) => {
+      if (sheet.open) {
+        if (e.key === "ArrowRight") $("next").click();
+        if (e.key === "ArrowLeft") $("prev").click();
+        return;
+      }
+      if (!horizontal || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      e.preventDefault();
+      let idx = 0;
+      xs.forEach((x, i) => { if (x <= target + vw * 0.5 + 5) idx = i; });
+      const centred = Math.abs(xs[idx] - (target + vw * 0.5)) < 20;
+      const next = e.key === "ArrowRight" ? (centred || xs[idx] > target + vw * 0.5 ? idx + 1 : idx + 1) : (centred ? idx - 1 : idx);
+      goTo(Math.max(0, Math.min(STOPS.length - 1, next)));
+    });
+
+    // sideways trackpad swipes scroll the timeline too
+    addEventListener("wheel", (e) => {
+      if (!horizontal || sheet.open) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); }
+    }, { passive: false });
+
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", layout);
+    mq.addEventListener("change", layout);
+    document.fonts.ready.then(layout);
+    layout();
+  </script>
+</body>
+</html>
