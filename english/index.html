@@ -200,7 +200,7 @@
     dialog:focus { outline: none; }
     .pin { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
     .pin-art { margin: 12px; border-radius: 26px; background: var(--tint); display: grid; place-items: center; position: relative; overflow: hidden; transition: background .5s var(--ease); }
-    .pin-art img { max-width: 72%; max-height: 64%; filter: var(--sticker); transform: rotate(var(--r, -3deg)); }
+    .pin-art img { max-width: 60%; max-height: 54%; filter: var(--sticker); transform: rotate(var(--r, -3deg)); }
     .pin-art img.wide { max-width: 88%; }
     .pin-art img.second { position: absolute; max-width: 28%; max-height: 30%; right: 9%; bottom: 10%; transform: rotate(14deg); }
     .pin-art .cap { position: absolute; left: 20px; bottom: 18px; font-size: 12px; color: rgba(28,26,23,.45); }
@@ -251,7 +251,9 @@
       .hero { position: relative; height: auto; width: auto !important; padding: 110px 0 54px; }
       .hero-c { position: relative; left: auto; top: auto; transform: none; width: auto; padding: 0 16px; }
       .float { display: none; }
-      .board { columns: 2; column-gap: 10px; }
+      .bar { position: absolute; }
+      .board { display: flex; gap: 10px; align-items: flex-start; }
+      .board .col { flex: 1; min-width: 0; }
       .card { position: relative; left: auto !important; top: auto !important; width: auto; break-inside: avoid; margin: 0 0 10px; border-radius: 22px; padding: 6px; display: block; }
       .panel { height: auto; aspect-ratio: var(--ar, 4 / 5); border-radius: 17px; }
       .tag { top: 8px; left: 8px; height: 24px; padding: 0 9px; font-size: 11px; }
@@ -317,7 +319,7 @@
     </div>
   </section>
 
-  <dialog id="pin" aria-labelledby="pinTitle">
+  <dialog id="pin" aria-labelledby="pinTitle" tabindex="-1">
     <button class="x" id="close" aria-label="Close"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" fill="none" /></svg></button>
     <div class="pin">
       <div class="pin-art" id="pinArt"></div>
@@ -506,7 +508,20 @@
       if (!horizontal) {
         tl.style.height = ""; hero.style.width = "";
         cards.forEach((c) => { c.style.left = c.style.top = ""; c.classList.add("in"); });
+        // two column masonry that still reads left to right, top to bottom
+        if (!board.querySelector(".col")) {
+          const cols = [document.createElement("div"), document.createElement("div")];
+          cols.forEach((c) => { c.className = "col"; board.appendChild(c); });
+          cards.forEach((c) => {
+            const [a, b] = cols;
+            (a.offsetHeight <= b.offsetHeight ? a : b).appendChild(c);
+          });
+        }
         return;
+      }
+      if (board.querySelector(".col")) {
+        cards.forEach((c) => board.appendChild(c));
+        board.querySelectorAll(".col").forEach((c) => c.remove());
       }
       vw = innerWidth; vh = innerHeight;
       const ph = Math.round(Math.max(230, Math.min(vh * 0.42, 390)));
@@ -624,7 +639,7 @@
     }
     function openPin(i) {
       fill(i);
-      if (!pin.open) { pin.classList.remove("closing"); pin.showModal(); }
+      if (!pin.open) { pin.classList.remove("closing"); pin.showModal(); pin.focus(); }
     }
     function closePin() {
       if (!pin.open || pin.classList.contains("closing")) return;
