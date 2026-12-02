@@ -57,6 +57,12 @@
       padding: 18px clamp(20px, 3.4vw, 48px); pointer-events: none;
     }
     .bar > * { pointer-events: auto; }
+    .bar a, .bar span { font-size: 13px; font-weight: 500; letter-spacing: -.005em; text-decoration: none; }
+    .bar span { color: var(--muted); font-weight: 400; }
+    .ul { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .45s var(--ease); }
+    .ul:hover, .ul:focus-visible { background-size: 100% 1px; }
+    .kicker { display: block; margin-bottom: 22px; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: .01em; }
+    .kicker b { font-weight: 500; color: var(--ink); }
     .pill {
       display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px;
       border-radius: 999px; background: rgba(255, 253, 249, .72); border: 1px solid var(--line);
@@ -75,12 +81,12 @@
     /* hero */
     .hero { position: absolute; top: 0; left: 0; height: 100%; }
     .hero-c { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); width: clamp(340px, 40vw, 640px); text-align: center; }
-    .hero-c .pill { margin-bottom: 26px; }
+    
     .hero-title { width: 100%; height: auto; filter: var(--sticker); transform: rotate(-2deg); }
     .hero-sub { font: 400 clamp(22px, 2.1vw, 30px)/1.2 var(--serif); margin: 26px auto 0; max-width: 21ch; color: var(--ink); }
     .hero-sub em { color: var(--muted); }
-    .scrollcue { margin-top: 30px; }
-    .scrollcue .bar-i { width: 22px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; position: relative; }
+    .scrollcue { margin-top: 34px; display: inline-flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); }
+    .scrollcue .bar-i { width: 36px; height: 1px; background: var(--line); overflow: hidden; position: relative; }
     .scrollcue .bar-i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: translateX(-100%); animation: cue 2s var(--ease) infinite; }
     @keyframes cue { 60%, 100% { transform: translateX(100%); } }
     .float { position: absolute; filter: var(--sticker); will-change: transform; }
@@ -148,8 +154,10 @@
     .outro { position: absolute; width: 420px; }
     .outro h2 { margin: 0; font: 400 64px/.95 var(--serif); letter-spacing: -.02em; }
     .outro h2 em { color: var(--muted); }
-    .outro p { margin: 22px 0 26px; color: var(--muted); max-width: 32ch; }
-    .outro .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .outro p { margin: 22px 0 28px; color: var(--muted); max-width: 32ch; font-size: 15px; line-height: 1.6; }
+    .outro .row { display: flex; gap: 22px; align-items: center; font-size: 13.5px; font-weight: 500; }
+    .outro .row button { background: none; border: 0; padding: 0 0 2px; }
+    .outro .row a { text-decoration: none; color: var(--muted); }
 
     .thread { position: absolute; left: 0; height: 1px; background-image: linear-gradient(90deg, rgba(28,26,23,.16) 50%, transparent 50%); background-size: 8px 1px; }
 
@@ -271,8 +279,8 @@
 </head>
 <body>
   <nav class="bar">
-    <a class="pill" href="../"><span class="dot"></span>navthings</a>
-    <span class="pill soft">The history of English</span>
+    <a class="ul" href="../">navthings</a>
+    <span>The history of English</span>
   </nav>
 
   <section id="tl">
@@ -280,10 +288,10 @@
       <div class="track" id="track">
         <div class="hero" id="hero">
           <div class="hero-c">
-            <span class="pill">An interactive timeline · 10 moments</span>
+            <span class="kicker"><b>An interactive timeline</b> &nbsp;·&nbsp; 10 moments</span>
             <img class="hero-title" src="img/title.webp" alt="Old English, hand lettered" width="1465" height="905" />
             <p class="hero-sub">How a few Germanic dialects became <em>the English we speak today.</em></p>
-            <span class="pill soft scrollcue"><span class="bar-i"></span>Scroll to explore</span>
+            <span class="scrollcue"><span class="bar-i"></span>Scroll to explore</span>
           </div>
           <div class="float" data-k="0.18" style="left:5%;top:17%;width:clamp(84px,8vw,124px)"><img src="img/cap.webp" alt="" /></div>
           <div class="float" data-k="0.32" style="left:8%;top:64%;width:clamp(100px,10vw,150px)"><img src="img/crown.webp" alt="" style="animation-delay:-2s" /></div>
@@ -296,8 +304,8 @@
           <h2>And it's <em>still</em> changing.</h2>
           <p>Every drawing on this page is from my English poster, scanned, cleaned up and turned into stickers.</p>
           <div class="row">
-            <button class="pill" id="restart">Back to the start</button>
-            <a class="pill soft" href="../">navthings</a>
+            <button class="ul" id="restart">Back to the start</button>
+            <a class="ul" href="../">navthings</a>
           </div>
         </div>
       </div>
@@ -487,7 +495,7 @@
 
     const eraKeys = Object.keys(ERAS);
     const eraStart = eraKeys.map((e) => ITEMS.findIndex((it) => it.type === "era" && it.era === e));
-    $("segs").innerHTML = eraKeys.map((e) => `<button class="seg" data-e="${e}" style="--w:${STOPS.filter((s) => s.era === e).length + 1}"><span class="t"><i></i></span><span class="l">${ERAS[e].name}</span></button>`).join("");
+    $("segs").innerHTML = eraKeys.map((e) => `<button class="seg" data-e="${e}" style="--w:${STOPS.filter((s) => s.era === e).length + 1}"><span class="t"><i></i></span><span class="l">${ERAS[e].name.replace(" English", "")}</span></button>`).join("");
     const segs = [...$("segs").children];
 
     let vw, vh, W, xs = [], scrollMax = 1, cur = 0, target = 0, raf = 0, horizontal = !mq.matches;
@@ -545,7 +553,8 @@
       cur += (target - cur) * 0.1;
       if (Math.abs(target - cur) < 0.25) cur = target;
       track.style.transform = `translate3d(${(-cur).toFixed(2)}px,0,0)`;
-      floats.forEach((f) => (f.style.transform = `translate3d(${(cur * +f.dataset.k).toFixed(1)}px,0,0)`));
+      const fo = Math.max(0, 1 - cur / (vw * 0.45));
+      floats.forEach((f) => { f.style.transform = `translate3d(${(cur * +f.dataset.k).toFixed(1)}px,0,0)`; f.firstElementChild.style.opacity = fo; });
 
       const edge = cur + vw * 0.96;
       cards.forEach((c, k) => { if (xs[k] - 100 < edge) c.classList.add("in"); });
