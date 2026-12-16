@@ -233,20 +233,3 @@ a:focus-visible {
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
   padding-bottom: 2px;
 }
-
-/* the channel pfp sits next to the handle */
-.pfp {
-  display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
-  margin: 0 0.3em 0 0.1em;
-  vertical-align: -0.2em;
-}
-
-.pfp img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  display: block;
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ink) 35%, transparent);
-}
