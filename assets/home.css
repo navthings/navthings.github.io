@@ -102,12 +102,6 @@ li {
   margin: 2px 0;
 }
 
-.hint {
-  margin: 18px 0 0;
-  font: 500 13px "IBM Plex Mono", ui-monospace, monospace;
-  color: var(--muted);
-}
-
 .in {
   opacity: 0;
   transform: translateY(8px);
