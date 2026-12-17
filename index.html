@@ -47,30 +47,21 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@500&display=swap" />
-  <link rel="stylesheet" href="assets/home.css?v=4" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="assets/home.css?v=5" />
+  <link rel="preload" href="assets/mac/computer.json" as="fetch" crossorigin />
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
 </head>
 <body>
-  <main class="home">
-    <div class="toy">
-      <canvas role="img" aria-label="nav's @n logo in 3d ascii. it looks at your cursor, and you can grab it and spin it"></canvas>
-    </div>
+  <h1><span class="sr">nav, navneet dagdiya</span><b aria-hidden="true">n</b><span id="mac" role="img" tabindex="0" aria-label="A small old Macintosh. Drag it or use the arrow keys to spin it."></span><b aria-hidden="true">v</b></h1>
 
-    <section class="about">
-      <p class="hi in" style="--i: 0">hello, i'm</p>
-      <h1 class="name" aria-label="nav!"><span style="--l: 0">n</span><span style="--l: 1">a</span><span style="--l: 2">v</span><span style="--l: 3">!</span></h1>
-      <ul>
-        <li class="in" style="--i: 2">perth, australia</li>
-        <li class="in" style="--i: 3">captain of team sami @ <a href="https://hackclub.com">hack club</a></li>
-      </ul>
-      <ul>
-        <li class="in" style="--i: 4"><a href="work/">things i've made</a></li>
-        <li class="in" style="--i: 5"><a href="blog/">i write sometimes</a></li>
-        <li class="in" style="--i: 6">say hi at <a href="mailto:navneet.dagdiya@gmail.com">navneet.dagdiya@gmail.com</a></li>
-      </ul>
-    </section>
-  </main>
+  <nav class="links" aria-label="Site">
+    <a href="work/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg><span>projects</span></a>
+    <a href="blog/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></svg><span>writing</span></a>
+    <a href="https://github.com/navthings"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span>github</span></a>
+  </nav>
+  <footer><a href="https://sketchfab.com/3d-models/macintosh-128k-896ea439b67b4606a23fb8b93be6af6d">mac by kreems</a>, <a href="https://creativecommons.org/licenses/by/4.0/">cc by 4.0</a>, changed by me</footer>
 
-  <script src="assets/home.js?v=2" defer></script>
+  <script type="module" src="assets/home.js?v=3"></script>
 </body>
 </html>
