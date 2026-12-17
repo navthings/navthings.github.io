@@ -5,8 +5,6 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   root.classList.add("js");
 
-  // email copies itself, and falls back to opening the mail app
-
   for (const email of $$("a.email")) email.addEventListener("click", async (e) => {
     if (!navigator.clipboard) return;
     e.preventDefault();
@@ -19,6 +17,5 @@
       location.href = email.href;
     }
   });
-
 
 })();

@@ -48,12 +48,10 @@
         s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${label}</text>`;
       });
 
-      // the space between train and val is the story, so it gets a faint wash
       const top = b.values.map((v, i) => `${x(i)},${y(v)}`);
       const bottom = a.values.map((v, i) => `${x(i)},${y(v)}`).reverse();
       s += `<polygon class="gap" points="${top.concat(bottom).join(" ")}" fill="#0f0f0f" fill-opacity="0.045"/>`;
 
-      // the notes need room, on a phone the legend and tooltip carry it
       for (const note of W > 420 ? cfg.notes || [] : []) {
         const nx = x(note.at);
         if (note.kind === "gap") {
@@ -108,7 +106,6 @@
         tip.classList.remove("on");
         cross.setAttribute("opacity", "0");
       };
-      // a tap has no hover, so on touch the tooltip stays until you tap somewhere else
       hit.addEventListener("pointermove", show);
       hit.addEventListener("pointerdown", show);
       hit.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && hide());

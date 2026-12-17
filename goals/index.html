@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>this week</title>
-  <meta name="theme-color" content="#f4efff" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="this week" />
-  <link rel="stylesheet" href="/assets/base.css" />
+  <link rel="stylesheet" href="/assets/base.css?v=3" />
   <style>
     .w {
       max-width: 560px;
@@ -28,17 +28,15 @@
       transition: color 0.2s ease;
     }
 
-    .w .home { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--ink); }
+    .w .home { font-weight: 500; font-size: 24px; color: var(--ink); }
     .w .home:hover { color: var(--ink); }
 
     .w h1 {
       margin-top: 8px;
-      font-family: var(--serif);
-      font-style: italic;
+      font-weight: 500;
       font-size: 48px;
       line-height: 1.02;
       letter-spacing: -0.01em;
-      font-weight: 400;
       text-wrap: balance;
     }
 
@@ -198,7 +196,6 @@
       line-height: 1.55;
     }
 
-    /* the strike draws itself across, line by line */
     .w .t {
       background: linear-gradient(var(--ink-3), var(--ink-3)) no-repeat 0 58% / 0% 1px;
       -webkit-box-decoration-break: clone;
@@ -274,8 +271,6 @@
       margin-top: 52px;
       color: var(--ink-3);
     }
-
-    /* earlier weeks */
 
     .w .earlier { margin-top: 84px; }
 
@@ -412,7 +407,7 @@
     <p class="status" id="status" role="status" hidden></p>
   </main>
 
-  <script src="/assets/base.js"></script>
+  <script src="/assets/base.js?v=3"></script>
   <script>
     const REPO = "navthings/navthings.github.io";
     const API = (p) => `https://api.github.com/repos/${REPO}/contents/goals/${p}`;
@@ -442,8 +437,6 @@
       del(k) { try { localStorage.removeItem(k); } catch {} },
     };
 
-    // password side: same scheme as before, so the old password and saved token still work
-
     async function deriveKey(pw, saltBytes) {
       const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
       return crypto.subtle.deriveKey(
@@ -465,8 +458,6 @@
       const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(blob.iv) }, key, unb64(blob.ct));
       return dec.decode(pt);
     }
-
-    // claude side: plans arrive sealed to a public key, only this page holds the private half
 
     async function makeInboxKeys() {
       const pair = await crypto.subtle.generateKey(
@@ -514,8 +505,6 @@
       shas[name] = (await r.json()).content.sha;
     }
 
-    // dates. weeks are named by their monday
-
     const pad = (n) => String(n).padStart(2, "0");
     const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -547,7 +536,6 @@
       if (w) return w;
       const prev = state.weeks.filter((x) => x.id < id)[0];
       w = { id, note: "", projects: [] };
-      // whatever didn't get done comes along
       if (prev) {
         for (const p of prev.projects) for (const t of p.tasks) {
           if (t.done) continue;
@@ -581,13 +569,11 @@
       }
       w.projects = [...order, ...w.projects.filter((p) => !order.includes(p))];
       state.seen.push(plan.week);
-      // a week that never got anything in it isn't worth keeping
       state.weeks = state.weeks.filter((x) => x.id === plan.week || x.projects.some((p) => p.tasks.length));
     }
 
     async function checkInbox() {
       let box = null;
-      // github first when synced, since the live site takes a minute to catch up
       try {
         if (token) {
           const text = await ghGet("inbox.json");
@@ -608,7 +594,6 @@
           takePlan(await openPlan(entry));
           took = true;
         } catch {
-          // sealed to an older key, nothing to do
           state.seen.push(entry.week);
         }
       }
@@ -667,7 +652,6 @@
         } catch {}
       }
 
-      // anything from the old goals page gets left behind
       if (!best || best.schema !== 2) {
         state = blank();
         fresh = true;

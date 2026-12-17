@@ -1,5 +1,4 @@
 (function () {
-  // lilstory's byte level bpe, rebuilt from its merges. same algorithm as huggingface tokenizers
   function tokenizer(buf) {
     const u16 = new Uint16Array(buf);
     let k = 0;
@@ -17,7 +16,6 @@
     }
     const ids = new Map(vocab.map((s, i) => [s, i]));
 
-    // gpt-2 maps every byte to a printable character so a token is always a plain string
     const byteChar = [];
     const charByte = new Map();
     let n = 0;
@@ -65,7 +63,6 @@
       return w;
     }
 
-    // one group per pre-token, so the page can tell a whole word from a chopped up one
     function groups(text) {
       const out = [];
       const plain = (chunk) => {
@@ -132,14 +129,12 @@
     { rootMargin: "600px 0px" }
   ).observe(root);
 
-  // spaces and newlines are part of tokens, so they get drawn instead of vanishing
   function label(id) {
     const text = tok.text(id);
     if (text.includes("\uFFFD")) return Array.from(tok.bytesOf(id), (b) => "<" + b.toString(16) + ">").join("");
     return text.replace(/ /g, "·").replace(/\n/g, "↵").replace(/\t/g, "⇥");
   }
 
-  // only tokens that changed get rebuilt, so typing doesn't make the whole row flicker
   function render(stagger) {
     if (!tok) return;
     const text = box.value;
@@ -177,13 +172,11 @@
       : "nothing to read yet";
   }
 
-  // the box grows with the text instead of scrolling inside itself
   function fit() {
     box.style.height = "auto";
     box.style.height = box.scrollHeight + "px";
   }
 
-  // hovering a piece shows every other place the model sees that same number
   let lit = [];
   out.addEventListener("pointerover", (e) => {
     const chip = e.target.closest(".tk");

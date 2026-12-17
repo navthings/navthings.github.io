@@ -2,10 +2,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  // the header settles in one line after another
   $$(".page-head > *").forEach((el, k) => el.style.setProperty("--k", k));
 
-  // titles rise in word by word, unless a page transition already moved them
   const title = document.querySelector(".page-title");
   if (title && !reduce && title.children.length === 0 && !document.documentElement.classList.contains("vt-in")) {
     const words = title.textContent.trim().split(/\s+/);
@@ -21,7 +19,6 @@
     title.classList.add("split");
   }
 
-  // things fade in once as they scroll into view
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
@@ -31,7 +28,6 @@
   }, { rootMargin: "0px 0px -8% 0px" });
   for (const el of $$("[data-reveal]")) reduce ? el.classList.add("in") : seen.observe(el);
 
-  // charts and bars start drawing when they're mostly on screen
   const live = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
@@ -42,7 +38,6 @@
   }, { threshold: 0.3 });
   for (const el of $$("[data-live]")) live.observe(el);
 
-  // text a model wrote types itself out a word at a time
   for (const box of $$("[data-generate]")) {
     if (reduce) continue;
     const paras = $$("p", box).map((p) => {
@@ -78,7 +73,6 @@
     io.observe(box);
   }
 
-  // figures open bigger on click, esc or another click closes them
   for (const img of $$(".prose figure img, .cs-text figure img, .dark-fig img")) {
     img.classList.add("zoomable");
     img.addEventListener("click", () => {

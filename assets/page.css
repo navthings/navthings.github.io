@@ -1,5 +1,3 @@
-/* every page that isn't the home: same column, same name in the corner, same quiet links at the bottom */
-
 :root {
   --surface: var(--card-2);
   --surface-2: color-mix(in srgb, var(--card-2) 70%, var(--ink-4));
@@ -91,7 +89,6 @@
   text-wrap: pretty;
 }
 
-/* the facts under a case study title, small and in two columns */
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -270,8 +267,6 @@ tr.hi td {
   overflow-x: auto;
 }
 
-/* figures: a soft card, images open bigger when clicked */
-
 .prose figure,
 .cs-text figure {
   margin-top: 2em;
@@ -336,8 +331,6 @@ figcaption {
 .zoom.on img {
   transform: none;
 }
-
-/* the cards charts and diagrams sit in */
 
 .cs-figure,
 .fig.card {
@@ -469,8 +462,6 @@ html:not(.js) .hbar em {
   margin-bottom: 10px;
 }
 
-/* the paper chart, drawn by charts.js */
-
 .chart {
   position: relative;
   width: 100%;
@@ -548,8 +539,6 @@ html:not(.js) .hbar em {
   pointer-events: none;
   white-space: nowrap;
 }
-
-/* sprout vs gpt-2, one small chart per benchmark */
 
 .bench-grid {
   display: grid;
@@ -630,7 +619,6 @@ html:not(.js) .hbar em {
   margin-top: 8px;
 }
 
-/* svg figures were drawn with fixed colours, so they follow the theme here */
 .bench [stroke="#ececea"],
 [stroke="#ececea"] {
   stroke: var(--line);
@@ -666,8 +654,6 @@ html:not(.js) .hbar em {
   --tick: var(--ink-4);
 }
 
-/* case studies: the old two column sections become one column with small headings */
-
 .cs-body {
   margin-top: 16px;
 }
@@ -693,8 +679,6 @@ html:not(.js) .hbar em {
   padding: 0;
   background: none;
 }
-
-/* buttons, mostly in the playground demos */
 
 .btn {
   display: inline-flex;
@@ -747,8 +731,6 @@ html:not(.js) .hbar em {
   opacity: 0.4;
   cursor: default;
 }
-
-/* the playground: its own pieces, rounded and fitted into the column */
 
 .pg .models {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -860,8 +842,6 @@ html:not(.js) .hbar em {
   }
 }
 
-/* the end of a page: what's next, then the same links as the home */
-
 .also {
   margin-top: 40px;
   padding-top: 16px;
@@ -913,8 +893,6 @@ html:not(.js) .hbar em {
 .page-foot .elsewhere {
   margin-top: 0;
 }
-
-/* lists: the timeline and the writing index */
 
 .list {
   margin-top: 28px;
@@ -985,7 +963,6 @@ html:not(.js) .hbar em {
   margin-top: 36px;
 }
 
-/* dots still grow with the model, just smaller than before */
 .tl-node {
   --s: 7px;
   --d: clamp(5px, calc(var(--s) * 0.42), 13px);
@@ -1048,8 +1025,6 @@ html:not(.js) .hbar em {
   margin-top: 8px;
 }
 
-/* scrolling brings things in softly, once */
-
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(8px);
@@ -1074,7 +1049,6 @@ html:not(.js) .hbar em {
   }
 }
 
-/* views arriving from another page skip the stagger, the transition already moved them */
 html.vt-in .page-head > * {
   animation: none;
 }
@@ -1119,12 +1093,8 @@ html.vt-in .page-head > * {
   }
 }
 
-/* nov 2026 refresh: serif italic titles like the home, mono for code, wavy links */
-
 .page-name {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 28px;
   letter-spacing: 0;
   line-height: 1;
@@ -1137,9 +1107,7 @@ html.vt-in .page-head > * {
 
 .page-title {
   margin-top: 14px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 54px;
   letter-spacing: -0.01em;
   line-height: 1.02;
@@ -1152,9 +1120,7 @@ html.vt-in .page-head > * {
 
 .prose h2,
 .cs-h {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 28px;
   letter-spacing: 0;
   line-height: 1.1;
@@ -1223,9 +1189,7 @@ pre,
 
 .sub {
   margin-top: 72px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 34px;
   line-height: 1.05;
   color: var(--ink);
@@ -1237,7 +1201,6 @@ pre,
   line-height: 0.9;
 }
 
-/* links in posts were too faint in lilac */
 .links a,
 .prose a,
 .cs-text a,
@@ -1247,7 +1210,6 @@ pre,
   text-decoration-thickness: 1.5px;
 }
 
-/* titles: words rise in with a little tilt, like a type animation */
 .page-head > .page-title.split {
   animation: none;
 }

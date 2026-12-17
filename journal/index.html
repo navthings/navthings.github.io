@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>navthings</title>
-  <meta name="theme-color" content="#f4efff" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/assets/base.css" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <link rel="stylesheet" href="/assets/base.css?v=3" />
   <style>
     .g {
       max-width: 600px;
@@ -25,19 +25,17 @@
       transition: color 0.2s ease;
     }
 
-    .g .home { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--ink); }
+    .g .home { font-weight: 500; font-size: 24px; color: var(--ink); }
     .g .home:hover {
       color: var(--ink);
     }
 
     .g h1 {
       margin-top: 8px;
-      font-family: var(--serif);
-      font-style: italic;
+      font-weight: 500;
       font-size: 48px;
       line-height: 1.02;
       letter-spacing: -0.01em;
-      font-weight: 400;
     }
 
     .g .sub {
@@ -351,7 +349,6 @@
       if (ms) say.t = setTimeout(() => (el.hidden = true), ms);
     }
 
-    // crypto, same password and salt as goals
     async function deriveKey(pw, saltBytes) {
       const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
       return crypto.subtle.deriveKey(
@@ -424,7 +421,6 @@
       await fetch(GH + path, { method: "DELETE", headers: auth(), body: JSON.stringify({ message: "journal", sha: s }) });
     }
 
-    // read, change, write back; retries once if another device saved first
     async function commit(change) {
       for (let tries = 0; tries < 2; tries++) {
         const remote = await ghData();
@@ -729,6 +725,6 @@
       say("deleted");
     };
   </script>
-  <script src="/assets/base.js"></script>
+  <script src="/assets/base.js?v=3"></script>
 </body>
 </html>

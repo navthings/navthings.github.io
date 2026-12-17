@@ -1,5 +1,3 @@
-/* case study pages */
-
 .cs-head {
   padding-top: clamp(130px, 20vh, 200px);
 }
@@ -83,8 +81,6 @@
   color: var(--ink-2);
   margin-bottom: 20px;
 }
-
-/* the body: sticky little headings on the left, writing on the right */
 
 .cs-body {
   margin-top: clamp(64px, 12vh, 140px);
@@ -207,8 +203,6 @@
   }
 }
 
-/* one training step, split over the 8 chips */
-
 .chips8 {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -247,8 +241,6 @@ html:not(.js) .chips8 span::after {
   font-size: 13px;
   color: var(--ink-3);
 }
-
-/* numbers you can open up as a table */
 
 .table-view {
   margin-top: 28px;
@@ -316,8 +308,6 @@ tr.hi td {
   font-weight: 500;
 }
 
-/* before and after numbers */
-
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -375,8 +365,6 @@ html:not(.js) .pair .track b {
   }
 }
 
-/* the chat format, taken apart */
-
 .fmt {
   --r: 24px;
   padding: 24px;
@@ -419,8 +407,6 @@ html:not(.js) .pair .track b {
   color: var(--ink-3);
 }
 
-/* a bar that shows how much of something got used */
-
 .meter {
   display: grid;
   gap: 10px;
@@ -453,8 +439,6 @@ html:not(.js) .meter-track b {
   justify-content: space-between;
   color: var(--ink-3);
 }
-
-/* out of 12 tries, how many said something normal */
 
 .tries {
   display: grid;
@@ -507,8 +491,6 @@ html:not(.js) .tries-dots i.no {
   font-variant-numeric: tabular-nums;
 }
 
-/* images from the paper are dark, so they sit in a dark frame */
-
 .dark-fig {
   --r: 28px;
   padding: 16px;
@@ -526,8 +508,6 @@ figcaption {
   font-size: 14px;
   color: var(--ink-3);
 }
-
-/* next one */
 
 .cs-next {
   margin-top: clamp(64px, 12vh, 140px);
@@ -563,8 +543,6 @@ figcaption {
   max-width: 34rem;
   color: var(--ink-2);
 }
-
-/* tokens read per parameter, one tick each */
 
 .ratio {
   display: grid;
@@ -612,8 +590,6 @@ figcaption {
 html:not(.js) .ratio-ticks {
   clip-path: inset(0 0 0 0);
 }
-
-/* sprout: the data mix */
 
 .mix-bar {
   display: flex;
@@ -684,8 +660,6 @@ html:not(.js) .mix-bar b {
   }
 }
 
-/* sprout: sharded optimizer state */
-
 .shards {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -717,8 +691,6 @@ html:not(.js) .mix-bar b {
 html:not(.js) .shards i {
   transform: none;
 }
-
-/* sprout: the wsd schedule shape */
 
 .wsd svg {
   width: 100%;
@@ -767,7 +739,6 @@ html:not(.js) .wsd-line {
   vector-effect: non-scaling-stroke;
 }
 
-/* the svg scales down on phones, so the labels scale up to stay readable */
 @media (max-width: 600px) {
   .wsd text {
     font-size: 22px;
@@ -778,7 +749,6 @@ html:not(.js) .wsd-line {
   margin-top: 6px;
 }
 
-/* things a model wrote, set like quotes so they read as its words, not mine */
 .samples {
   display: grid;
   gap: 12px;
@@ -813,3 +783,12 @@ html:not(.js) .wsd-line {
   content: none;
 }
 
+.credit {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.credit a {
+  text-decoration: underline;
+}

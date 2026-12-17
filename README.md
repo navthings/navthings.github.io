@@ -2,7 +2,7 @@ navthings.github.io
 
 this is my website lol. its just plain html css and js on github pages, no framework no build step no nothing. if u want to see it go to navthings.github.io
 
-index.html is the home page. its my @n logo in 3d ascii on the left (like donut.c) and a few lines about me on the right. it looks at ur cursor and u can grab it and fling it, all the code for that is in assets/home.js, it turns my logo into a distance field and raymarches every character
+index.html is the home page. it says nav but the a is a 3d macintosh u can grab and spin, and the letters move out of its way. all the code is in assets/home.js, its short and the numbers at the top are the ones to mess with. the mac is macintosh 128k by kreems (sketchfab.com/kreems), cc by 4.0, i cut my logo into it and changed a bunch of stuff. the 3 icons are from pixelarticons
 
 work/ is things ive made. the new stuff first (dice of god, liltube, lilalt, liltvc etc) and then the timeline of all my language models and the case studies for lilbase, sprout, lilchat, the paper and the playground
 

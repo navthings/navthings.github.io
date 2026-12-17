@@ -17,7 +17,6 @@
   let nextSample = 0;
   let real = false;
 
-  // same layout as the python lists: 32x784 hidden weights, 32 biases, 10x32 output weights, 10 biases
   function load() {
     if (!loading) {
       loading = fetch(root.dataset.digits)
@@ -51,7 +50,6 @@
     { rootMargin: "600px 0px" }
   ).observe(root);
 
-  // the drawing surface keeps a real pixel size so strokes stay sharp
   function fit() {
     const size = pad.clientWidth;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -103,7 +101,6 @@
     schedule();
   });
 
-  // smooth the stroke through midpoints so it looks like a pen, not a polyline
   pad.addEventListener("pointermove", (e) => {
     if (!drawing) return;
     const p = point(e);
@@ -135,7 +132,6 @@
     });
   }
 
-  // turn the drawing into what mnist looks like: fit in 20x20, then centre by mass in 28x28
   function toInput() {
     const w = pad.width;
     const data = ctx.getImageData(0, 0, w, w).data;
@@ -155,7 +151,6 @@
     const bh = y1 - y0 + 1;
     const scale = 20 / Math.max(bw, bh);
 
-    // shrink in halves first, one big jump down to 20px turns thin strokes into noise
     let src = pad;
     let sx = x0, sy = y0, sw = bw, sh = bh;
     while (Math.max(sw, sh) > 40) {
@@ -249,7 +244,6 @@
     else guessNote.textContent = o[best] > 0.5 ? "it thinks" : "not sure, but maybe";
   }
 
-  // real digits from the mnist test set it never trained on, a few of them ones it gets wrong
   function showReal() {
     if (!samples) {
       samples = fetch(realBtn.dataset.real)
