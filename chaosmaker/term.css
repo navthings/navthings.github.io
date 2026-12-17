@@ -2,13 +2,13 @@
   margin-top: 36px;
   padding: 18px 20px;
   border-radius: 18px;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--card);
+  color: var(--ink);
   font: 500 14px/1.6 var(--mono);
   height: min(460px, 62vh);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--bg) 35%, var(--ink)) transparent;
+  scrollbar-color: color-mix(in srgb, var(--ink) 35%, var(--bg)) transparent;
   cursor: text;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 18px 40px -14px rgba(0, 0, 0, 0.45);
   animation: up 0.7s var(--spring) 0.25s backwards;
@@ -20,7 +20,7 @@
 }
 
 .term-out .dim {
-  color: color-mix(in srgb, var(--bg) 60%, var(--ink));
+  color: color-mix(in srgb, var(--ink) 60%, var(--bg));
 }
 
 .term-out .err {
@@ -34,7 +34,7 @@
 
 .term-prompt {
   white-space: pre;
-  color: color-mix(in srgb, var(--bg) 70%, var(--ink));
+  color: color-mix(in srgb, var(--ink) 70%, var(--bg));
 }
 
 .term-in {
@@ -46,12 +46,12 @@
   background: none;
   color: inherit;
   font: inherit;
-  caret-color: var(--bg);
+  caret-color: var(--ink);
 }
 
 .term ::selection {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .term-hint {
@@ -67,9 +67,9 @@
 }
 
 .thanks a {
-  color: var(--ink);
+  color: var(--bg);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--bg) 45%, transparent);
   text-underline-offset: 3px;
 }
 

@@ -6,7 +6,8 @@ const FRONT = -2.03;
 const TILT = 0.13;
 const SPRING = 8;
 const FRICTION = 3;
-const SUNLIGHT = 1.95;
+const SUNLIGHT = 2.3;
+const ROOMLIGHT = 0.4;
 const SUN_COLOR = "#ffdfba";
 
 const n = document.querySelector("#n");
@@ -44,7 +45,7 @@ addLight("#fff6ea", 0.7, 12, 12, 0, -5, 0);
 
 const baker = new THREE.PMREMGenerator(renderer);
 scene.environment = baker.fromScene(room, 0.015).texture;
-scene.environmentIntensity = 1.12;
+scene.environmentIntensity = ROOMLIGHT;
 
 // sun
 const sun = new THREE.SpotLight(SUN_COLOR, SUNLIGHT, 0, 0.2, 0.4, 0);

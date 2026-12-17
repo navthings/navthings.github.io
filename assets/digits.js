@@ -94,7 +94,7 @@
     const s = pad.clientWidth;
     ctx.lineWidth = s * 0.075;
     ctx.lineCap = ctx.lineJoin = "round";
-    ctx.strokeStyle = ctx.fillStyle = "#0f0f0f";
+    ctx.strokeStyle = ctx.fillStyle = "#f4f4f2";
     ctx.beginPath();
     ctx.arc(last[0], last[1], ctx.lineWidth / 2, 0, Math.PI * 2);
     ctx.fill();
@@ -226,7 +226,7 @@
 
     const img = seenCtx.createImageData(28, 28);
     for (let i = 0; i < 784; i++) {
-      const v = 255 - Math.round(x[i] * 240);
+      const v = Math.round(x[i] * 240);
       img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = v;
       img.data[i * 4 + 3] = 255;
     }
@@ -265,7 +265,7 @@
         const t = tmp.getContext("2d");
         const img = t.createImageData(28, 28);
         px.forEach((v, i) => {
-          img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = 15;
+          img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = 244;
           img.data[i * 4 + 3] = v;
         });
         t.putImageData(img, 0, 0);
