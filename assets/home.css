@@ -61,7 +61,6 @@ nav {
 }
 
 nav a {
-  position: relative;
   color: inherit;
   text-decoration: none;
   transition: transform 0.2s;
@@ -74,21 +73,7 @@ nav svg {
   shape-rendering: crispEdges;
 }
 
-nav span {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  translate: -50% 4px;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
 nav a:hover,
 nav a:focus-visible {
   transform: translateY(-4px);
-}
-
-nav a:hover span,
-nav a:focus-visible span {
-  opacity: 1;
 }
