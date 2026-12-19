@@ -72,6 +72,53 @@ model.traverse((part) => {
 
 mac.replaceChildren(renderer.domElement);
 
+// github contributions, glowing under the glass
+const glass = model.getObjectByName("glass");
+const box = new THREE.Box3().setFromBufferAttribute(glass.geometry.attributes.position);
+const spot = glass.geometry.attributes.position;
+const uv = new Float32Array(spot.count * 2);
+for (let i = 0; i < spot.count; i++) {
+  uv[i * 2] = (box.max.z - spot.getZ(i)) / (box.max.z - box.min.z);
+  uv[i * 2 + 1] = (spot.getY(i) - box.min.y) / (box.max.y - box.min.y);
+}
+glass.geometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+
+fetch("https://github-contributions-api.jogruber.de/v4/navthings?y=last")
+  .then((response) => response.json())
+  .then(({ contributions }) => {
+    const greens = ["#0d1117", "#0e4429", "#006d32", "#26a641", "#39d353"];
+    const weeks = 27;
+    const cell = 18;
+    const screen = document.createElement("canvas");
+    screen.width = 610;
+    screen.height = 500;
+    const pen = screen.getContext("2d");
+    pen.fillStyle = "#000";
+    pen.fillRect(0, 0, screen.width, screen.height);
+
+    // last 53 weeks plus this one, starting on a sunday, drawn as two bands
+    const today = new Date(contributions.at(-1).date).getUTCDay();
+    const days = contributions.slice(-(53 * 7 + today + 1));
+    const left = (screen.width - weeks * cell) / 2;
+    const top = (screen.height - 15 * cell) / 2;
+    days.forEach(({ level }, i) => {
+      const week = Math.floor(i / 7);
+      const band = Math.floor(week / weeks);
+      pen.fillStyle = greens[level];
+      pen.fillRect(left + (week % weeks) * cell + 2, top + (band * 8 + (i % 7)) * cell + 2, cell - 4, cell - 4);
+    });
+
+    const chart = new THREE.CanvasTexture(screen);
+    chart.colorSpace = THREE.SRGBColorSpace;
+    chart.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    glass.material.emissiveMap = chart;
+    glass.material.emissive.set("#ffffff");
+    glass.material.emissiveIntensity = 0.9;
+    glass.material.needsUpdate = true;
+    renderer.render(scene, camera);
+  })
+  .catch((error) => console.warn("contribution chart failed to load", error));
+
 let turn = FRONT - 4;
 let tilt = TILT;
 let speed = 0;
