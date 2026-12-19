@@ -395,7 +395,7 @@
         <button type="button" id="lockbtn">lock</button>
       </div>
       <div class="sync" id="syncbox" hidden>
-        <p>to save from any device, paste a github fine-grained token with access to only navthings.github.io and contents set to read and write. it stays on this device, encrypted with the password.</p>
+        <p>to save from any device, paste a github fine-grained token with access to only navthings.tech and contents set to read and write. it stays on this device, encrypted with the password.</p>
         <form id="syncform">
           <input type="text" id="tok" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
           <button type="submit">save</button>
@@ -409,7 +409,7 @@
 
   <script src="/assets/base.js?v=4"></script>
   <script>
-    const REPO = "navthings/navthings.github.io";
+    const REPO = "navthings/navthings.tech";
     const API = (p) => `https://api.github.com/repos/${REPO}/contents/goals/${p}`;
     const ITER = 600000;
     const KEEP = ["dice-of-god", "liltvc", "vex", "maths + physics"];

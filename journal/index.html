@@ -278,7 +278,7 @@
         <button type="button" id="lockbtn">lock</button>
       </div>
       <div class="sync" id="syncbox" hidden>
-        <p>to post from this device, paste a github fine-grained token with access to only navthings.github.io and contents set to read and write. it's shared with goals and stays on this device, encrypted with the password.</p>
+        <p>to post from this device, paste a github fine-grained token with access to only navthings.tech and contents set to read and write. it's shared with goals and stays on this device, encrypted with the password.</p>
         <form id="syncform">
           <input type="text" id="tok" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
           <button type="submit">save</button>
@@ -306,7 +306,7 @@
     <p class="status" id="status" hidden></p>
   </main>
   <script>
-    const REPO = "navthings/navthings.github.io";
+    const REPO = "navthings/navthings.tech";
     const GH = `https://api.github.com/repos/${REPO}/contents/`;
     const DATA = "journal/data.json";
     const ITER = 600000;

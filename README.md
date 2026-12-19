@@ -1,6 +1,6 @@
-navthings.github.io
+navthings.github.io (live at navthings.tech)
 
-this is my website lol. its just plain html css and js on github pages, no framework no build step no nothing. if u want to see it go to navthings.github.io
+this is my website lol. its just plain html css and js on github pages, no framework no build step no nothing. if u want to see it go to navthings.tech
 
 index.html is the home page. it says nav but the a is a 3d macintosh u can grab and spin, and the letters move out of its way. all the code is in assets/home.js, its short and the numbers at the top are the ones to mess with. the mac is macintosh 128k by kreems (sketchfab.com/kreems), cc by 4.0, i cut my logo into it and changed a bunch of stuff. the 3 icons are from pixelarticons
 
