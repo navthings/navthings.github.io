@@ -1,0 +1,56 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8svh;
+  overflow: hidden;
+  background: #0c0c0c;
+  color: #f4f4f2;
+  font-family: "Inter Tight", Helvetica, Arial, sans-serif;
+}
+
+/* name */
+h1 {
+  display: flex;
+  align-items: baseline;
+  height: 0.86em;
+  font-size: min(34vw, 52svh);
+  font-weight: 500;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#ball {
+  position: relative;
+  width: 0.6em;
+  text-align: center;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#ball:active {
+  cursor: grabbing;
+}
+
+#ball:has(canvas) {
+  height: 0.54em;
+  margin-right: 0.04em;
+}
+
+#ball canvas {
+  position: absolute;
+  z-index: -1;
+  bottom: -0.254em;
+  left: -0.327em;
+  width: 1.254em;
+  height: 1.254em;
+  pointer-events: none;
+}
